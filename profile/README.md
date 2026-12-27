@@ -94,7 +94,12 @@ Products can use only the modules they need. The same kernel contracts allow plu
 
 ## Getting started
 
-Start with stable Rust supporting edition 2024. The crates use sibling-directory dependencies; keep compatible revisions together.
+Use a current stable Rust toolchain that supports edition 2024. The repositories use sibling-directory Cargo dependencies; keep compatible revisions together. On Debian/Ubuntu, install the PostgreSQL client development library even if you are only testing the kernel.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential pkg-config libpq-dev
+```
 
 ```sh
 mkdir svod-workspace
@@ -104,7 +109,16 @@ git clone https://github.com/svod-platform/svod-kernel.git
 cargo test --manifest-path svod-kernel/Cargo.toml
 ```
 
-This runs the kernel tests. To build an application, check out the host and the plugins you need as sibling directories, then implement the [Product contract](https://github.com/svod-platform/svod-kernel/blob/main/src/product.rs) and register the selected plugins. Some modules require PostgreSQL, Redis, S3-compatible storage, system libraries, or `protoc`; see each crate's README.
+The kernel unit tests do not require a running database. Next, exercise a real product and plugin through the HTTP host in memory:
+
+```sh
+git clone https://github.com/svod-platform/svod-host.git
+cargo test --manifest-path svod-host/Cargo.toml --test startup compatible_plugin_starts_in_memory
+```
+
+This test builds the router and checks its readiness endpoint without starting PostgreSQL or Redis. To build your own application, implement the [Product contract](https://github.com/svod-platform/svod-kernel/blob/main/src/product.rs) and select the plugins you need.
+
+See the [workspace setup and dependency map](https://github.com/svod-platform/.github/blob/main/docs/workspace.md) to prepare a complete checkout, distinguish build dependencies from runtime services, and choose compatible revisions.
 
 **Where to go next:**
 
