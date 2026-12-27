@@ -114,7 +114,7 @@ In **each** published crate's crates.io Settings → Trusted Publishing, add a G
 | Workflow filename | `release.yml` | `release-relational.yml` |
 | Environment | `release` | `release` |
 
-Create the `release` GitHub environment in the corresponding repository; restrict deployment to release tags (`v*`, and also `relational-v*` in GraphQL), protect tag creation and main branch review, and configure required reviewers if desired. The workflow's repository guard prevents fork releases. Use GitHub-hosted Ubuntu runners, not private or self-hosted runners. Confirm the first OIDC-backed release before enabling crates.io's optional Trusted Publishing-only setting for future releases.
+The `release` GitHub environment has been created in all 27 public component/facade repositories, with deployments restricted to release tags (`v*`, and also `relational-v*` in GraphQL). Keep tag creation and main branch review protected as appropriate, and configure required reviewers if desired. The workflow's repository guard prevents fork releases. Use GitHub-hosted Ubuntu runners, not private or self-hosted runners. Confirm the first OIDC-backed release before enabling crates.io's optional Trusted Publishing-only setting for future releases.
 
 Then update and commit the crate's own version and push its corresponding approved tag, for example:
 
