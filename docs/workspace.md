@@ -1,6 +1,6 @@
 # Working with the SVOD repositories
 
-SVOD is composed of Rust libraries, not a single executable that can be installed from this organization. A product crate implements the domain and selects the platform components, then starts the HTTP host. Dynamic plugins additionally have a separate executable and protocol.
+SVOD is composed of Rust libraries, not a single executable that can be installed from this organization. The optional [svod-platform facade](https://github.com/svod-platform/svod-platform) re-exports these libraries behind one feature-selectable dependency. Its registry installation is pending initial publication. A product crate implements the domain and selects the platform components, then starts the HTTP host. Dynamic plugins additionally have a separate executable and protocol.
 
 ## Prerequisites
 
@@ -58,7 +58,8 @@ for repo in \
   svod-plugin-sdk \
   svod-plugin-sdk-codegen \
   svod-plugin-settings \
-  svod-plugin-sse; do
+  svod-plugin-sse \
+  svod-platform; do
   git clone "https://github.com/svod-platform/$repo.git" || exit 1
 done
 ```
@@ -97,6 +98,8 @@ The following lists direct sibling **Cargo path dependencies**, including build 
 | [svod-plugin-sdk-codegen](https://github.com/svod-platform/svod-plugin-sdk-codegen) | 0.1.0 | None |
 | [svod-plugin-settings](https://github.com/svod-platform/svod-plugin-settings) | 0.4.0 | `svod-kernel` |
 | [svod-plugin-sse](https://github.com/svod-platform/svod-plugin-sse) | 0.1.0 | `svod-kernel`, `svod-plugin-auth`, `svod-plugin-rbac` |
+
+The facade package `svod-platform` (version 0.1.0) declares all 26 component crates as optional sibling dependencies. Cargo must resolve their manifests in a local source checkout even when only some features are enabled for compilation. See its [feature matrix](https://github.com/svod-platform/svod-platform/blob/main/docs/guide.md). The GraphQL repository also contains `svod-relational`, a separately packaged internal crate with its own version and release tag. See [independent releases](../release/README.md) for registry publication order.
 
 ## Smoke tests
 

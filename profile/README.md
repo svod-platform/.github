@@ -6,6 +6,17 @@ SVOD gives a product a common runtime and a set of reusable capabilities without
 
 It is a foundation for applications, not a finished application or an operating-system kernel.
 
+## One Rust dependency
+
+The [svod-platform](https://github.com/svod-platform/svod-platform) facade exposes the platform under the Rust library name `svod`. Select the components your product needs with additive Cargo features. The underlying crates and plugin contracts remain independently versioned.
+
+```toml
+[dependencies]
+svod = { package = "svod-platform", version = "0.1", features = ["host", "auth", "platform-api"] }
+```
+
+This is the intended registry interface: the initial crates.io publications are pending. For now, follow the facade's [source checkout guide](https://github.com/svod-platform/svod-platform/blob/main/docs/guide.md#source-development). A Cargo feature exposes a component; the product still explicitly registers runtime plugins and supplies their configuration.
+
 ## How it works
 
 ```mermaid
@@ -126,6 +137,10 @@ See the [workspace setup and dependency map](https://github.com/svod-platform/.g
 - [Integrate or migrate a product](https://github.com/svod-platform/svod-kernel/blob/main/SERVICE-MIGRATION.md)
 - [Build a dynamic plugin with Rust](https://github.com/svod-platform/svod-plugin-sdk)
 - [Explore the gRPC v3 protocol](https://github.com/svod-platform/svod-plugin-protocol)
+
+## Releases
+
+All components and the facade have independent version-tag release workflows. The [release guide and dependency planner](https://github.com/svod-platform/.github/tree/main/release) describe publishing prerequisites, selected dependent releases, manual first-time registration and Trusted Publishing. The initial crates.io registration has not yet been completed.
 
 ## Contributing
 
